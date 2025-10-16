@@ -34,9 +34,15 @@ int main(int argc, char **argv) {
 
     if (build_has_arg(argc, argv, 1, "run")){
         if(build_has_arg(argc, argv, 1, "debug")){
-            BUILD_RUN_CMD("./build/"TARGET"d");
+            BUILD_RUN_CMD("zip", "build/build.zip", "build.c");
+            BUILD_RUN_CMD("cat", "build/build.zip", ">>","./build/"TARGET"d");
+            BUILD_RUN_CMD("./build/"TARGET"d","-list");
+            BUILD_RUN_CMD("./build/"TARGET"d","-extract","build.c");
         }else{
-            BUILD_RUN_CMD("./build/"TARGET);
+            BUILD_RUN_CMD("zip", "build/build.zip", "build.c");
+            BUILD_RUN_CMD("cat", "build/build.zip", ">>","./build/"TARGET);
+            BUILD_RUN_CMD("./build/"TARGET,"-list");
+            BUILD_RUN_CMD("./build/"TARGET,"-extract","build.c");
         }
     }
 
