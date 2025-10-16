@@ -21,8 +21,11 @@ static inline HasArgResult __has_arg(int argc, char **argv, ...) {
     const char *alias = NULL;
     while ((alias = va_arg(args, const char*))) {
         for (int i = 1; i < argc; i++) {
-            if (strcmp(argv[i], alias) == 0) {
-                result.next=va_arg(args, const char*);
+            const char * arg_val =argv[i];
+            if (strcmp(arg_val, alias) == 0) {
+                if(i<(argc-1)){
+                    result.next=argv[i+1];
+                }
                 result.ok=1;
                 va_end(args);
                 return result;
@@ -127,7 +130,7 @@ int run(int argc, char **argv) {
 
     result = has_arg(argc,argv,"-extract");
     if(result.ok){
-        if(result.next != NULL && result.next[0]!= '-'){
+        if(result.next != NULL && result.next[0]== '-'){
             printf("you must define a file to extract\ncmd -extract fname\n");
             return 1;
         }
@@ -139,14 +142,15 @@ int run(int argc, char **argv) {
 }
 
 
-int main(int argc, char**argv){
-    return run(argc,argv);
-}
-
-// int main(){
-//     char* argv[2]={
-//         "le-program",
-//         "-list"
-//     };
-//     return run(2,argv);
+// int main(int argc, char**argv){
+//     return run(argc,argv);
 // }
+
+int main(){
+    char* argv[3]={
+        "le-program",
+        "-extract",
+        "build.c",
+    };
+    return run(sizeof(argv)/sizeof(argv[0]),argv);
+}
