@@ -26,14 +26,14 @@ void build_lib(int debug){
 
 int main(int argc, char **argv) {
 
-    if (build_has_arg(argc, argv, 1, "clean")){
+    if (build_has_arg(argc, argv, "clean")){
         BUILD_RUN_CMD("rm", "-rf", "build");
     }
 
-    build_lib(build_has_arg(argc, argv, 1, "debug"));
+    build_lib(build_has_arg(argc, argv, "debug"));
 
-    if (build_has_arg(argc, argv, 1, "run")){
-        if(build_has_arg(argc, argv, 1, "debug")){
+    if (build_has_arg(argc, argv, "run")){
+        if(build_has_arg(argc, argv, "debug")){
             BUILD_RUN_CMD("zip", "build/build.zip", "build.c");
             BUILD_RUN_CMD("cat", "build/build.zip", ">>","./build/"TARGET"d");
             BUILD_RUN_CMD("./build/"TARGET"d","-list");
