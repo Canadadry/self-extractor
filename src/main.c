@@ -142,15 +142,15 @@ int run(int argc, char **argv) {
 }
 
 
-// int main(int argc, char**argv){
-//     return run(argc,argv);
-// }
-
-int main(){
-    char* argv[3]={
-        "le-program",
-        "-extract",
-        "build.c",
-    };
-    return run(sizeof(argv)/sizeof(argv[0]),argv);
+int main(int argc, char**argv){
+    return run(argc,argv);
 }
+
+// int main(){
+//     char* argv[3]={
+//         "le-program",
+//         "-extract",
+//         "build.c",
+//     };
+//     return run(sizeof(argv)/sizeof(argv[0]),argv);
+// }
